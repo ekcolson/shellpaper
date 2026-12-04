@@ -167,7 +167,7 @@ func run(opts options) (int, error) {
 		EnableMode:       func(m ansi.Mode) { s.setChildMode(m, true) },
 		DisableMode:      func(m ansi.Mode) { s.setChildMode(m, false) },
 	})
-	s.emu.RegisterOscHandler(oscLive, s.markLive)
+	s.registerOscHandlers()
 
 	s.app = buffer.NewBuffer(cell.NewRect(0, 0, uint16(s.w), uint16(s.h)))
 	s.bg = buffer.NewBuffer(s.app.Area)

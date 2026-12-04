@@ -1,0 +1,10 @@
+shellpaper
+Copyright 2026 Erik Olson
+
+This product includes software from Limoni
+(https://github.com/thebanri/limoni), modified:
+  Limoni
+  Copyright 2026 Arslan A. (thebanri) and the Limoni contributors
+  Licensed under the Apache License, Version 2.0.
+
+Includes charmbracelet/x/vt (MIT), modified; see internal/vt/LICENSE.

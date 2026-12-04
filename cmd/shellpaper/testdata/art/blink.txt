@@ -1,0 +1,6 @@
+@fps 2
+@color #c08040
+@align center
+ (o)
+@frame
+ (-)

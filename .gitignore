@@ -1,0 +1,5 @@
+# Local design notes and plans; not part of the public repo.
+docs/superpowers/
+
+# Release archives from scripts/dist.sh
+/dist/

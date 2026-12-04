@@ -1,0 +1,5 @@
+@color #6a8a5a
+@align center
+ /\
+/  \
+ ||

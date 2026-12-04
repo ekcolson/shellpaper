@@ -1,0 +1,49 @@
+name: release
+
+# A tag v* builds the release and publishes it as a Release of this repo,
+# with the installers attached so the one-line install URLs
+# (releases/latest/download/install.sh, install.ps1) serve the current scripts.
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go vet ./...
+      - run: go test ./...
+
+      - name: Build archives
+        run: sh scripts/dist.sh "${GITHUB_REF_NAME#v}" dist
+
+      - name: Release notes from CHANGELOG.md
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          awk -v v="## $v" '$0 == v { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md > notes.md
+          test -s notes.md || echo "shellpaper $v" > notes.md
+          {
+            echo
+            echo "**Install**: \`curl -fsSL https://github.com/$GITHUB_REPOSITORY/releases/latest/download/install.sh | sh\`"
+            echo "(Windows: \`irm https://github.com/$GITHUB_REPOSITORY/releases/latest/download/install.ps1 | iex\`)."
+            echo "Demos of every scene: https://erikolson.dev/shellpaper"
+          } >> notes.md
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            echo "$GITHUB_REF_NAME is already released; nothing to do"
+            exit 0
+          fi
+          gh release create "$GITHUB_REF_NAME" dist/* scripts/install.sh scripts/install.ps1 \
+            --verify-tag --title "shellpaper $GITHUB_REF_NAME" --notes-file notes.md

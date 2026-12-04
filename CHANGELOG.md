@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.2.3
+
 - Copying from a program inside shellpaper works: a mouse selection in
   herdr or tmux, or a copy from an editor or over SSH (OSC 52), now reaches
   the clipboard. It used to be dropped. Programs still can't read the

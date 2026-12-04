@@ -2,7 +2,6 @@ package main
 
 import (
 	"context"
-	"encoding/base64"
 	"os"
 	"os/exec"
 	"runtime"
@@ -245,10 +244,7 @@ func (s *session) copySelection() {
 		return
 	}
 	s.sel.copied = text
-	if copyLocal(text) {
-		return
-	}
-	s.write("\x1b]52;c;" + base64.StdEncoding.EncodeToString([]byte(text)) + "\x07")
+	s.copyText(text)
 }
 
 // clipboardTools are the commands that set the clipboard and the primary

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Scenes keep their colour in WSL opened outside Windows Terminal (from a
+  shortcut, the Start menu or `wsl.exe`). That window didn't say it could
+  draw 24-bit colour, so shellpaper fell back to 256 colours and the dark
+  scenes turned to grey.
+
 ## 0.2.3
 
 - Copying from a program inside shellpaper works: a mouse selection in

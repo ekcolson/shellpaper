@@ -64,6 +64,16 @@ func DetectCapabilities() CapabilityProfile {
 		profile.TrueColor = true
 		profile.Colors256 = true
 	}
+	// WSL started outside Windows Terminal (wsl.exe from a shortcut, the
+	// Start menu, Run) arrives with no WT_SESSION and only the xterm-256color
+	// TERM that WSL sets by default. Its window is still a Windows console
+	// host, which draws 24-bit colour; without this the dark scenes collapse
+	// onto the 256-colour grey ramp. A terminal that names itself in
+	// TERM_PROGRAM (tmux, VS Code) is left to the checks above.
+	if os.Getenv("WSL_DISTRO_NAME") != "" && termProg == "" && term != "dumb" {
+		profile.TrueColor = true
+		profile.Colors256 = true
+	}
 	if termProg == "Apple_Terminal" {
 		profile.Colors256 = true
 	}
